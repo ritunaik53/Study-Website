@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Basic Quiz: HTML, CSS, Python, Java</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('quizback.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      margin: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    #options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s;
+      width: 100%;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    #nextBtn {
+      margin-top: 20px;
+      background: #28a745;
+      width: auto;
+      padding: 12px 25px;
+    }
+    #nextBtn:hover {
+      background: #218838;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+    #scoreCard {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #333;
+    }
+    @media (max-width: 480px) {
+      .quiz-container {
+        padding: 20px;
+        width: 85%;
+      }
+      h2 {
+        font-size: 1.2rem;
+      }
+      button {
+        padding: 10px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="result"></p>
+    <button id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+    <h3 id="scoreCard" style="display: none;"></h3>
+  </div>
+
+  <script>
+    const questions = [
+      { question: "What does HTML stand for?", options: ["Hyperlinks and Text Markup Language", "Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlink Text Management Language"], answer: "Hyper Text Markup Language" },
+      { question: "Which HTML tag is used to insert an image?", options: ["<image>", "<img>", "<src>", "<picture>"], answer: "<img>" },
+      { question: "In CSS, which property is used to change the text color?", options: ["background-color", "color", "font-color", "text-color"], answer: "color" },
+      { question: "Which CSS property controls the size of text?", options: ["font-size", "text-size", "size", "text-style"], answer: "font-size" },
+      { question: "How do you start a comment in HTML?", options: ["// comment", "/* comment */", "<!-- comment -->", "# comment"], answer: "<!-- comment -->" },
+      { question: "What is the correct way to apply an external CSS file?", options: ["<style src='style.css'>", "<css href='style.css'>", "<link rel='stylesheet' href='style.css'>", "<stylesheet>style.css</stylesheet>"], answer: "<link rel='stylesheet' href='style.css'>" },
+      { question: "Which of the following is used to define a variable in Python?", options: ["var x = 5", "let x = 5", "x = 5", "int x = 5"], answer: "x = 5" },
+      { question: "What is the output of print(2 * 3 + 4) in Python?", options: ["10", "14", "12", "18"], answer: "10" },
+      { question: "What does len() function do in Python?", options: ["Finds the average", "Converts to lowercase", "Returns the length", "Returns data type"], answer: "Returns the length" },
+      { question: "Which keyword is used to define a function in Python?", options: ["def", "function", "fun", "define"], answer: "def" },
+      { question: "Which company developed Java?", options: ["Microsoft", "Sun Microsystems", "Apple", "Google"], answer: "Sun Microsystems" },
+      { question: "What is the file extension for Java source files?", options: [".jav", ".js", ".java", ".jv"], answer: ".java" },
+      { question: "Which of the following is not a Java keyword?", options: ["static", "void", "Integer", "new"], answer: "Integer" },
+      { question: "What does JVM stand for in Java?", options: ["Java Variable Machine", "Java Virtual Machine", "Java Visual Model", "Java Version Method"], answer: "Java Virtual Machine" },
+      { question: "How do you declare a comment in Java?", options: ["<!-- comment -->", "## comment", "// comment", "-- comment"], answer: "// comment" },
+      { question: "Which symbol is used for ID selector in CSS?", options: [".", "#", "*", "@"], answer: "#" },
+      { question: "What is the default display value of a <div> in HTML?", options: ["inline", "block", "inline-block", "none"], answer: "block" },
+      { question: "What is the correct HTML tag for the largest heading?", options: ["<heading>", "<h6>", "<h1>", "<head>"], answer: "<h1>" },
+      { question: 'What will print("Hello" + "World") output in Python?', options: ["HelloWorld", "Hello World", "Hello+World", "Error"], answer: "HelloWorld" },
+      { question: "In Java, which data type is used to store true or false values?", options: ["string", "boolean", "int", "byte"], answer: "boolean" }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      document.getElementById("result").textContent = "";
+      document.getElementById("nextBtn").style.display = "none";
+      answered = false;
+
+      let q = questions[currentQuestionIndex];
+      document.getElementById("question").textContent = q.question;
+      let optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+
+      q.options.forEach(option => {
+        let btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(answer, btn) {
+      if (answered) return;
+      answered = true;
+
+      let q = questions[currentQuestionIndex];
+      if (answer === q.answer) {
+        document.getElementById("result").textContent = "✅ Correct!";
+        score++;
+      } else {
+        document.getElementById("result").textContent = "❌ Oops, that's wrong!";
+      }
+
+      document.getElementById("nextBtn").style.display = "block";
+
+      document.querySelectorAll("#options button").forEach(button => {
+        button.classList.add("disabled");
+      });
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    function showScore() {
+      document.getElementById("question").textContent = "You're done! 🎉";
+      document.getElementById("options").style.display = "none";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("nextBtn").style.display = "none";
+      document.getElementById("scoreCard").textContent = `Final Score: ${score} / ${questions.length}`;
+      document.getElementById("scoreCard").style.display = "block";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

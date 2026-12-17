@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pomodoro Timer</title>
+  <style>
+    /* ======= Body Styling ======= */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex; /* Center container horizontally */
+      justify-content: center;
+      align-items: center; /* Center container vertically */
+      background: url('studybg.jpeg') 
+        no-repeat center center fixed; /* Background image */
+      background-size: cover; /* Cover full screen */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ======= Timer Container Styling ======= */
+    .container {
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1); /* Slightly transparent background */
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px); /* Glassmorphism effect */
+      box-shadow: 0 0 20px rgba(0,0,0,0.3); /* Outer glow */
+    }
+
+    /* ======= Time Input Styling ======= */
+    .input-time {
+      margin-bottom: 20px;
+    }
+
+    .input-time input {
+      width: 60px;
+      padding: 8px;
+      font-size: 1rem;
+      text-align: center;
+      border-radius: 5px;
+      border: none;
+    }
+
+    /* ======= SVG Circular Progress Styling ======= */
+    .progress-ring {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+    }
+
+    .progress-ring svg {
+      transform: rotate(-90deg); /* Rotate so progress starts from top (12 o’clock) */
+    }
+
+    /* Time display in center of circle */
+    #time-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    /* ======= Button Styling ======= */
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* Start/Pause Button */
+    #start-stop-btn {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    /* Reset Button */
+    #reset-btn {
+      background-color: #f44336;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Time Input Field: User can set timer (1–60 min) -->
+    <div class="input-time">
+      <label for="custom-minutes" style="color: white;">Set Timer (1–60 min):</label>
+      <input type="number" id="custom-minutes" min="1" max="60" value="25" />
+    </div>
+
+    <!-- Circular Progress Ring for Timer -->
+    <div class="progress-ring">
+      <svg width="200" height="200">
+        <!-- Base Circle (Gray background circle) -->
+        <circle cx="100" cy="100" r="90" stroke="#ccc" stroke-width="12" fill="none" />
+        
+        <!-- Foreground Progress Circle (Green, animated with stroke-dashoffset) -->
+        <!-- dasharry   Total length of the circle -->
+        <!-- dashoffset  Hidden initially, will decrease as timer progresses -->
+        <circle
+          cx="100" cy="100" r="90"
+          stroke="#4caf50"
+          stroke-width="12"
+          fill="none"
+          stroke-dasharray="565.48"  
+          stroke-dashoffset="565.48" 
+          id="progress-circle"
+        />
+      </svg>
+
+      <!-- Time display in center -->
+      <div id="time-display">25:00</div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="controls">
+      <button id="start-stop-btn">Start</button> <!-- Start/Pause button -->
+      <button id="reset-btn">Reset</button> <!-- Reset button -->
+    </div>
+  </div>
+  <script>
+    // Declare global variables
+    let timer;                          // Stores the timer interval ID
+    let isRunning = false;             // Keeps track of whether the timer is running or paused
+    let totalTime = 25 * 60;           // Default total time in seconds (25 minutes)
+    let timeRemaining = totalTime;     // Time left in countdown
+    const circleLength = 565.48;       // Circumference of the SVG circle (2 * π * r)
+  
+    // Get DOM elements by their IDs
+    const progressCircle = document.getElementById('progress-circle');
+    const timeDisplay = document.getElementById('time-display');
+    const startStopBtn = document.getElementById('start-stop-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const customInput = document.getElementById('custom-minutes');
+  
+    // Clamp user input to a safe range between 1 and 60
+    function clampTimeInput(value) {
+      if (value < 1) return 1;     // Minimum 1 minute
+      if (value > 60) return 60;   // Maximum 60 minutes
+      return value;                // Valid input
+    }
+  
+    // Update the visual timer and progress circle
+    function updateDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);               // Get minutes
+      const seconds = timeRemaining % 60;                           // Get seconds
+      timeDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`; // Format MM:SS
+      const progress = (timeRemaining / totalTime) * circleLength; // Calculate stroke offset for animation
+      progressCircle.style.strokeDashoffset = progress;            // Update circle progress visually
+    }
+  
+    // Handle Start/Pause button click
+    function startStop() {
+      if (isRunning) {
+        // If timer is running, pause it
+        clearInterval(timer);             // Stop the timer
+        startStopBtn.textContent = 'Start'; // Change button text
+      } else {
+        // If timer is stopped or just starting
+        if (timeRemaining <= 0 || timeRemaining === totalTime) {
+          let inputMinutes = clampTimeInput(parseInt(customInput.value) || 25); // Get and validate input
+          customInput.value = inputMinutes;             // Reflect clamped value in the input
+          totalTime = inputMinutes * 60;                // Update totalTime
+          timeRemaining = totalTime;                    // Reset remaining time
+        }
+  
+        // Start the countdown
+        timer = setInterval(() => {
+          if (timeRemaining > 0) {
+            timeRemaining--;        // Decrease 1 second
+            updateDisplay();        // Update timer display and progress
+          } else {
+            clearInterval(timer);   // Stop timer when it reaches zero
+            isRunning = false;      // Reset running state
+            startStopBtn.textContent = 'Start'; // Reset button text
+            alert("Time's up!");    // Notify user
+          }
+        }, 1000); // Run every second
+  
+        startStopBtn.textContent = 'Pause'; // Change button to "Pause"
+      }
+      isRunning = !isRunning; // Toggle timer state
+    }
+  
+    // Handle Reset button click
+    function reset() {
+      clearInterval(timer);                              // Stop timer
+      isRunning = false;                                 // Reset state
+      let inputMinutes = clampTimeInput(parseInt(customInput.value) || 25); // Get and clamp input
+      customInput.value = inputMinutes;                  // Reflect it back in input box
+      totalTime = inputMinutes * 60;                     // Update total time
+      timeRemaining = totalTime;                         // Reset remaining time
+      updateDisplay();                                   // Reset display
+      startStopBtn.textContent = 'Start';                // Set button back to "Start"
+    }
+  
+    // Attach event listeners to buttons
+    startStopBtn.addEventListener('click', startStop); // Start/Pause click handler
+    resetBtn.addEventListener('click', reset);         // Reset click handler
+  
+    updateDisplay(); // Initialize the timer display when page loads
+  </script>
+  
+
+</body>
+</html>
+
+
+
+

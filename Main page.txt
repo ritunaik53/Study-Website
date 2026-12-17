@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Material</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #4b0082;
+    }
+    .link-box {
+      background-color: white;
+      border: 1px solid #ccc;
+      margin: 20px auto;
+      padding: 15px;
+      width: 250px;
+      border-radius: 10px;
+    }
+    .link-box a {
+      text-decoration: none;
+      color: #4b0082;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 Study Page</h1>
+  <p>Choose what you want to do:</p>
+
+  <div class="link-box">
+    <a href="study-material.html">📄 Study Material</a>
+  </div>
+
+  <div class="link-box">
+    <a href="quiz.html">📝 Quiz</a>
+  </div>
+
+  <div class="link-box">
+    <a href="feedback.html">💬 Feedback</a>
+  </div>
+
+  <div class="link-box">
+    <a href="timer.html">⏱️ Timer</a>
+  </div>
+
+</body>
+</html>

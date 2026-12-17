@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f2f8fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 380px;
+            text-align: center;
+            border: 1px solid #dcdfe6;
+        }
+
+
+        h1 {
+            color: #333333;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+
+        label {
+            font-weight: 500;
+            color: #333333;
+            font-size: 14px;
+        }
+
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #d1d8e1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #5c6bc0;
+            outline: none;
+        }
+
+
+        button {
+            background-color: #5c6bc0;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+
+        button:hover {
+            background-color: #3f51b5;
+        }
+
+
+        .hidden {
+            display: none;
+            color: #28a745;
+            font-size: 16px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+
+        .star {
+            font-size: 30px;
+            color: #ccc;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+
+        .star:hover,
+        .star.selected {
+            color: #f5b301;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="form-container">
+        <h1>Feedback</h1>
+        <form id="feedback-form" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <label for="feedback">Feedback:</label>
+                <textarea id="feedback" name="feedback" rows="4" placeholder="Your Feedback" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Rating:</label>
+                <div class="star-rating">
+                    <span class="star" data-value="1">&#9733;</span>
+                    <span class="star" data-value="2">&#9733;</span>
+                    <span class="star" data-value="3">&#9733;</span>
+                    <span class="star" data-value="4">&#9733;</span>
+                    <span class="star" data-value="5">&#9733;</span>
+                </div>
+                <input type="hidden" id="rating" name="rating" value="">
+            </div>
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <p id="confirmation" class="hidden">Thank you for your feedback!</p>
+    </div>
+
+
+    <script>
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('rating');
+
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = star.getAttribute('data-value');
+                ratingInput.value = value;
+                updateStars(value);
+            });
+        });
+
+
+        function updateStars(selectedValue) {
+            stars.forEach(star => {
+                if (star.getAttribute('data-value') <= selectedValue) {
+                    star.classList.add('selected');
+                } else {
+                    star.classList.remove('selected');
+                }
+            });
+        }
+
+
+        function validateForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const feedback = document.getElementById('feedback').value;
+            const rating = ratingInput.value;
+
+
+            if (name === '' || email === '' || feedback === '' || rating === '') {
+                alert('All fields are required!');
+                return false;
+            }
+
+
+            document.getElementById('confirmation').classList.remove('hidden');
+
+
+            document.getElementById('feedback-form').reset();
+
+
+            return false;
+        }
+    </script>
+
+
+</body>
+</html>

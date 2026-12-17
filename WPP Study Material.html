@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Materials</title>
+
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: url('LIB.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6); 
+      display: flex;
+      justify-content: space-between;
+      padding: 30px;
+      min-height: 100vh;
+    }
+
+    .content {
+      width: 65%;
+    }
+
+    .images {
+      width: 30%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #ffd700;
+      text-align: center;
+      font-size: 3em;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      color: #90ee90;
+      border-bottom: 1px solid #ccc;
+    }
+
+    ul {
+      font-size: 18px;
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    .dropdown-content {
+      display: none;
+      margin-left: 20px;
+    }
+
+    .dropdown-toggle {
+      cursor: pointer;
+      color: #add8e6;
+      
+    }
+
+    .dropdown-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .images img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 10px;
+      box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+      position: absolute;
+      left: -20px;
+    }
+
+    .image1 {
+      top: 120px;
+    }
+
+    .image2 {
+      top: 400px;
+    }
+
+    a {
+      color: #ffb6c1;
+          }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="content">
+      <h1>Study Materials</h1>
+
+      <h2>PDFS</h2>
+      <ul>
+        <li>
+          <a href="#" class="dropdown-toggle" onclick="toggleDropdown('html-dropdown')">HTML ▼</a>
+          <ul id="html-dropdown" class="dropdown-content">
+            <li><a href="HTML1.pdf" target="_blank">PPT1</a></li>
+            <li><a href="HTML2.pdf" target="_blank">PPT2</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" class="dropdown-toggle" onclick="toggleDropdown('css-dropdown')">CSS ▼</a>
+          <ul id="css-dropdown" class="dropdown-content">
+            <li><a href="CSS1.pdf" target="_blank">PPT1</a></li>
+            <li><a href="CSS2.pdf" target="_blank">PPT2</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" class="dropdown-toggle" onclick="toggleDropdown('python-dropdown')">Python ▼</a>
+          <ul id="python-dropdown" class="dropdown-content">
+            <li><a href="Python1.pdf" target="_blank">PPT1</a></li>
+            <li><a href="Python2.pdf" target="_blank">PPT2</a></li>
+            <li><a href="Python3.pdf" target="_blank">PPT3</a></li>
+            <li><a href="Python4.pdf" target="_blank">PPT4</a></li>
+            <li><a href="Python5.pdf" target="_blank">PPT5</a></li>
+            <li><a href="Python6.pdf" target="_blank">PPT6</a></li>
+            <li><a href="Python7.pdf" target="_blank">PPT7</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Reference Books</h2>
+      <ul>
+        <li><a href="HTML.pdf" target="_blank">HTML</a></li>
+        <li><a href="CSS.pdf" target="_blank">CSS</a></li>
+        <li><a href="JAVASCRIPT.pdf" target="_blank">Javascript</a></li>
+        <li><a href="PYTHON.pdf" target="_blank">Python</a></li>
+      </ul>
+
+      <h2>Lab Assignments</h2>
+      <ul>
+        <li>
+          <a href="#" class="dropdown-toggle" onclick="toggleDropdown('html-css-lab-dropdown')">HTML and CSS ▼</a>
+          <ul id="html-css-lab-dropdown" class="dropdown-content">
+            <li><a href="1 and 2.pdf" target="_blank">Lab 1 and 2</a></li>
+            <li><a href="3.pdf" target="_blank">Lab 3</a></li>
+            <li><a href="4.pdf" target="_blank">Lab 4</a></li>
+            <li><a href="5.pdf" target="_blank">Lab 5</a></li>
+            <li><a href="6.pdf" target="_blank">Lab 6</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" class="dropdown-toggle" onclick="toggleDropdown('python-lab-dropdown')">Python ▼</a>
+          <ul id="python-lab-dropdown" class="dropdown-content">
+            <li><a href="7.pdf" target="_blank">Lab 1</a></li>
+            <li><a href="8.pdf" target="_blank">Lab 2</a></li>
+            <li><a href="9.pdf" target="_blank">Lab 3</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Additional Materials</h2>
+      <p>Materials for Web Designing, Static and Dynamic Webpages are also attached below for reference:</p>
+      <ul>
+        <li><a href="WEB.pdf" target="_blank">Web Designing</a></li>
+        <li><a href="STATICANDDYNAMIC.pdf" target="_blank">Static & Dynamic Webpages</a></li>
+      </ul>
+    </div>
+
+    <div class="images">
+      <img src="STUDY1.webp" alt="Online Education" class="image1">
+      <img src="STUDY2.jpg" alt="Student Learning" class="image2">
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown(id) {
+      const dropdown = document.getElementById(id);
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>
+
+
